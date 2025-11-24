@@ -1,0 +1,22 @@
+name: My First Workflow 
+
+on: 
+  push:
+    branches:
+    - main   # the workflow from only certain branches. 
+    
+  workflow_dispatch:  # Which enable you to trigger the workflow manually. 
+jobs:
+  MyFirstJob:
+      runs-on: ubuntu-latest
+      steps:
+         - run: echo "👋World!"
+
+         - name: Checkout
+           uses: actions/checkout@v6.0.0
+
+         - name: List files in the repository
+           run: | 
+               echo "The repository ${{ github.repository }} contains the following files:"
+               tree 
+    
