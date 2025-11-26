@@ -1,4 +1,11 @@
+
+# The first element in a workflow file is typically the name of the workflow. 
+# The workflow can have a different name than the workflow file itself. 
 name: My First Workflow 
+
+
+# You could also start the workflow file with one of the other valid root elements.
+# The name property is typically followed by the triggers that start the workflow.
 
 on: 
   push:
@@ -19,4 +26,14 @@ jobs:
            run: | 
                echo "The repository ${{ github.repository }} contains the following files:"
                tree 
+# String variables can also span multiple lines using the pipe operator and a four spaces identation. 
+
+literal_block: |  
+    blocks use four as indentation. the entire
+    is assigned to the key "literal_block' and 
+    keeps breaks and empty lines. 
+
+    block continuous until the next YAML element 
+with the same 
+         dentation as the literal block.
     
